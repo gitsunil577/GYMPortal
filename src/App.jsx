@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import NavigationLoader from './components/NavigationLoader';
 
 // Public
 import Home from './pages/public/Home';
@@ -36,6 +37,7 @@ export default function App() {
             success: { iconTheme: { primary: '#f97316', secondary: '#fff' } },
           }}
         />
+        <NavigationLoader />
         <Routes>
           {/* Public */}
           <Route path="/" element={<Home />} />

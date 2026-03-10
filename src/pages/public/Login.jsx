@@ -4,6 +4,7 @@ import { FaDumbbell, FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/f
 import { useAuth } from '../../context/AuthContext';
 import { authAPI } from '../../services/api';
 import toast from 'react-hot-toast';
+import GymBackground from '../../components/GymBackground';
 
 export default function Login() {
   const { login } = useAuth();
@@ -42,7 +43,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4 py-16">
+    <GymBackground>
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
@@ -132,6 +133,6 @@ export default function Login() {
           <Link to="/" className="hover:text-zinc-400 transition-colors">← Back to Home</Link>
         </p>
       </div>
-    </div>
+    </GymBackground>
   );
 }

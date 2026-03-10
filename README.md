@@ -1,162 +1,131 @@
-# Landmine Soft – Gym Management Website
+# IronForge Gym — Frontend
 
-**Assignment ID:** LMS-S3-202931
-**Duration:** 1 Month
-**Mode:** 100% Remote (Work From Home)
-
----
-
-## Project Overview
-
-A full-stack **Gym Management Web Application** with two roles:
-
-- **Admin** – manages gym operations (members, plans, trainers, schedules)
-- **User (Member)** – views gym details, membership plans, registers, and tracks fitness info
+React.js frontend for the IronForge Gym Management System.
 
 ---
 
 ## Tech Stack
 
-| Layer          | Technology                              |
-| -------------- | --------------------------------------- |
-| Frontend       | React.js (or HTML/CSS/JavaScript)       |
-| Backend        | Node.js (or Java Spring Boot)           |
-| Database       | MySQL (or MongoDB)                      |
-| Authentication | JWT (or session-based)                  |
-| API Style      | RESTful APIs                            |
+| Tool | Purpose |
+|------|---------|
+| React 19 + Vite | UI framework & build tool |
+| React Router v7 | Client-side routing |
+| Tailwind CSS v3 | Styling |
+| Axios | HTTP client |
+| React Hot Toast | Notifications |
+| React Icons | Icon library |
 
 ---
 
-## Features
+## Project Structure
 
-### 1. Admin Panel
-
-- **Admin Login** – Authentication required, secure access to admin routes
-- **Membership Plan Management**
-  - Add / Edit / Delete plans
-  - Fields: Plan Name, Duration (Monthly / Quarterly / Yearly), Price, Features (Workout, Diet, Trainer access, etc.)
-- **Member Management**
-  - View all registered users
-  - Assign membership plans to members
-  - Update membership status (Active / Expired)
-- **Trainer Management**
-  - Add / Edit / Delete trainer profiles
-  - Assign trainers to members *(optional)*
-- **Workout Schedule Management**
-  - Add workout plans (Beginner / Intermediate / Advanced)
-- **Subscription Reporting**
-  - View member subscriptions (basic reporting)
-
-### 2. User (Member) Side
-
-- **Home Page** – Gym details and overview
-- **Membership Plans** – View available plans and pricing
-- **Registration & Login** – User registration and authentication
-- **My Plan** – View assigned membership plan
-- **Workout Schedules** – View assigned/available workout schedules
-- **Profile Page** – Basic personal details
-- **Membership Status** – Display Active / Expired status
-
-> **Note:** Payment gateway integration is optional. Dummy payment or manual activation by admin is acceptable.
-
----
-
-## Mandatory Functional Requirements
-
-- [ ] Role-based authentication (Admin / User)
-- [ ] Clean and structured codebase
-- [ ] API-based frontend-backend communication
-- [ ] Input validation and basic error handling
-- [ ] Secure access to admin routes
+```
+src/
+├── components/
+│   ├── Navbar.jsx            # Top navigation bar
+│   ├── Footer.jsx            # Page footer
+│   ├── Modal.jsx             # Reusable modal dialog
+│   ├── ProtectedRoute.jsx    # Auth guard for private routes
+│   ├── NavigationLoader.jsx  # Page transition loading overlay
+│   └── GymBackground.jsx    # Animated gym background (Login/Register)
+├── context/
+│   └── AuthContext.jsx       # Global auth state (JWT, login, logout, role)
+├── layouts/
+│   ├── AdminLayout.jsx       # Sidebar layout for admin pages
+│   └── UserLayout.jsx        # Navbar + Footer layout for user pages
+├── pages/
+│   ├── public/
+│   │   ├── Home.jsx
+│   │   ├── Plans.jsx
+│   │   ├── Login.jsx
+│   │   └── Register.jsx
+│   ├── user/
+│   │   ├── UserDashboard.jsx
+│   │   ├── Profile.jsx
+│   │   ├── WorkoutSchedules.jsx
+│   │   ├── PaymentHistory.jsx
+│   │   ├── ProgressTracker.jsx
+│   │   └── TrainerBooking.jsx
+│   └── admin/
+│       ├── AdminDashboard.jsx
+│       ├── ManageMembers.jsx
+│       ├── ManagePlans.jsx
+│       ├── ManageTrainers.jsx
+│       ├── ManageSchedules.jsx
+│       └── Subscriptions.jsx
+└── services/
+    └── api.js                # Axios API client (all endpoint definitions)
+```
 
 ---
 
-## Bonus Features (Optional)
+## Routes
 
-- [ ] Attendance tracking
-- [ ] BMI calculator
-- [ ] Diet plan management
-- [ ] Admin dashboard with stats
-- [ ] Project deployment
-
----
-
-## Deliverables
-
-- [ ] Complete source code (Frontend + Backend)
-- [ ] Database schema / SQL file
-- [ ] This README file (project overview, setup instructions, feature list)
-- [ ] Screenshots or screen recording of the working project
-- [ ] GitHub repository link
-
----
-
-## Evaluation Criteria
-
-- Functional completeness
-- Code quality and structure
-- UI/UX and responsiveness
-- Backend logic and security
-- Database design
-- Overall system stability
+| Path | Access | Page |
+|------|--------|------|
+| `/` | Public | Home |
+| `/plans` | Public | Membership Plans |
+| `/login` | Public | Login |
+| `/register` | Public | Register |
+| `/dashboard` | User | User Dashboard |
+| `/profile` | User | Profile |
+| `/schedules` | User | Workout Schedules |
+| `/payment-history` | User | Payment History |
+| `/progress` | User | Progress Tracker |
+| `/bookings` | User | Trainer Booking |
+| `/admin` | Admin | Admin Dashboard |
+| `/admin/members` | Admin | Manage Members |
+| `/admin/plans` | Admin | Manage Plans |
+| `/admin/trainers` | Admin | Manage Trainers |
+| `/admin/schedules` | Admin | Manage Schedules |
+| `/admin/subscriptions` | Admin | Subscriptions |
 
 ---
 
-## Setup Instructions
-
-> *(To be filled in as the project is built)*
+## Getting Started
 
 ### Prerequisites
 
 - Node.js >= 18
-- MySQL / MongoDB
-- npm or yarn
+- npm
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone <your-repo-url>
-cd gym-management
-
-# Install backend dependencies
-cd backend
-npm install
-
-# Install frontend dependencies
-cd ../frontend
+cd my-react-app
 npm install
 ```
 
-### Environment Variables
+### Environment
 
-Create a `.env` file in the `backend/` directory:
+The API base URL is set in `src/services/api.js`. Default: `http://localhost:5000/api`.
+Make sure the backend server is running before starting the frontend.
 
-```env
-PORT=5000
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=yourpassword
-DB_NAME=gym_db
-JWT_SECRET=your_jwt_secret
-```
-
-### Running the App
+### Scripts
 
 ```bash
-# Start backend
-cd backend
-npm run dev
-
-# Start frontend
-cd frontend
-npm start
+npm run dev       # Start dev server → http://localhost:5173
+npm run build     # Build for production
+npm run preview   # Preview production build
+npm run lint      # Run ESLint
 ```
 
 ---
 
-## Notes
+## Design System
 
-- Project must be developed independently
-- External libraries/frameworks are allowed
-- Copying from existing projects is strictly prohibited
+| Token | Value |
+|-------|-------|
+| Background | `zinc-950 / zinc-900 / black` |
+| Accent | `orange-500` |
+| Text | `white / zinc-400` |
+| Component classes | `.btn-primary`, `.input-field`, `.card`, `.label` (in `index.css`) |
+
+---
+
+## Authentication
+
+- JWT token stored in `localStorage` as `gym_token`
+- User object stored as `gym_user`
+- Roles: `admin` / `user`
+- Protected routes handled by `ProtectedRoute.jsx`

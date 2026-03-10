@@ -63,8 +63,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-zinc-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-zinc-500 text-sm">© 2024 IronForge Gym. All rights reserved.</p>
-          <p className="text-zinc-600 text-xs">Built with React.js + Node.js + MongoDB</p>
+          <p className="text-zinc-500 text-sm">© 2026 IronForge Gym. All rights reserved.</p>
         </div>
       </div>
     </footer>
